@@ -631,7 +631,7 @@ function renderExperience(section) {
 
       return `
         <article class="experience-company spotlight-card" data-reveal style="--reveal-delay: ${groupIndex * 80}ms">
-          <div class="experience-company-header">
+          <div class="experience-aside">
             <div class="company-title-group">
               <div class="company-icon" aria-hidden="true">${icon("briefcase", 17)}</div>
               <div>
@@ -640,7 +640,8 @@ function renderExperience(section) {
               </div>
             </div>
             <div class="experience-meta">
-              ${combinedDate ? `<span class="date-badge${hasCurrent ? " date-badge--active" : ""}">${hasCurrent ? '<span class="status-dot" aria-hidden="true"></span>' : ""}${renderInline(combinedDate)}</span>` : ""}
+              ${combinedDate ? `<span class="date-badge${hasCurrent ? " date-badge--active" : ""}">${hasCurrent ? '<span class="status-dot status-dot--live" aria-hidden="true"></span>' : ""}${renderInline(combinedDate)}</span>` : ""}
+              ${isGrouped ? `<span class="role-count mono">${group.roles.length} roles · progression</span>` : ""}
             </div>
           </div>
 
@@ -732,23 +733,34 @@ function renderProjects(section) {
     const entry = entries[0];
     const isActive = /present|current/i.test(entry.year);
     const pipelineHtml = buildPipelineStrip(entry.bullets);
+    const slug = entry.title
+      ? entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+      : "project";
     return `
       <article class="project-showcase spotlight-card" data-reveal>
-        <div class="project-showcase-main">
-          <div class="project-topline">
-            <span class="project-index mono">01</span>
-            ${entry.year ? `<span class="date-badge${isActive ? " date-badge--active" : ""}">${isActive ? '<span class="status-dot" aria-hidden="true"></span>' : ""}${renderInline(entry.year)}</span>` : ""}
+        <div class="spec-window-bar showcase-window-bar">
+          <div class="window-bar-left">
+            <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="spec-window-title mono">${escapeHtml(slug)}</span>
           </div>
-          ${entry.title ? `<h3>${renderInline(entry.title)}</h3>` : ""}
-          ${entry.technologies.length ? `<div class="project-stack">${renderTags(entry.technologies)}</div>` : ""}
-          ${entry.link ? `<a class="btn-primary project-cta" href="${escapeHtml(entry.link.href)}" target="_blank" rel="noopener noreferrer">${icon("github", 16)} View on ${escapeHtml(entry.link.label)} ${icon("arrow-up-right", 14)}</a>` : ""}
+          <div class="window-bar-right">
+            ${entry.year ? `<span class="mono featured-badge">${isActive ? '<span class="status-dot status-dot--live" aria-hidden="true"></span>' : ""}${renderInline(entry.year)}</span>` : ""}
+          </div>
         </div>
-        ${entry.bullets.length ? `
-          <div class="project-showcase-details">
-            <span class="mono detail-eyebrow">Engineering Highlights</span>
-            <ul class="detail-list project-highlight-list">${entry.bullets.map((bullet, idx) => `<li data-bullet-index="${idx}">${emphasizeMetrics(renderInline(bullet))}</li>`).join("")}</ul>
-            ${pipelineHtml}
-          </div>` : ""}
+        <div class="project-showcase-grid">
+          <div class="project-showcase-main">
+            <span class="mono detail-eyebrow">Flagship Project · 01</span>
+            ${entry.title ? `<h3>${renderInline(entry.title)}</h3>` : ""}
+            ${entry.technologies.length ? `<div class="project-stack">${renderTags(entry.technologies)}</div>` : ""}
+            ${entry.link ? `<a class="btn-primary project-cta" href="${escapeHtml(entry.link.href)}" target="_blank" rel="noopener noreferrer">${icon("github", 16)} View on ${escapeHtml(entry.link.label)} ${icon("arrow-up-right", 14)}</a>` : ""}
+          </div>
+          ${entry.bullets.length ? `
+            <div class="project-showcase-details">
+              <span class="mono detail-eyebrow">Engineering Highlights</span>
+              <ul class="detail-list project-highlight-list">${entry.bullets.map((bullet, idx) => `<li data-bullet-index="${idx}">${emphasizeMetrics(renderInline(bullet))}</li>`).join("")}</ul>
+              ${pipelineHtml}
+            </div>` : ""}
+        </div>
       </article>`;
   }
 
@@ -847,27 +859,27 @@ function renderEducation(section) {
 
   return `
     <article class="education-card spotlight-card" data-reveal>
-      <div class="education-heading">
-        <div class="education-main">
+      <div class="education-layout">
+        <div class="education-aside">
           <div class="company-icon" aria-hidden="true">${icon("graduation", 18)}</div>
           <div>
             ${school ? `<h3>${renderInline(school)}</h3>` : ""}
-            <div class="degree-row">
-              ${degree ? `<p>${renderInline(degree)}</p>` : ""}
-              ${grade ? `<span class="grade-pill mono">${renderInline(grade)}</span>` : ""}
-            </div>
             ${location ? `<p class="company-location">${icon("map-pin", 12)} ${renderInline(location)}</p>` : ""}
+            ${date ? `<span class="date-badge education-date">${renderInline(date)}</span>` : ""}
           </div>
         </div>
-        <div class="education-meta">
-          ${date ? `<span class="date-badge">${renderInline(date)}</span>` : ""}
+        <div class="education-body">
+          <div class="degree-row">
+            ${degree ? `<p class="degree-title">${renderInline(degree)}</p>` : ""}
+            ${grade ? `<span class="grade-pill mono">${renderInline(grade)}</span>` : ""}
+          </div>
+          ${courses.length ? `
+            <div class="coursework">
+              <span class="mono detail-eyebrow">Relevant Coursework</span>
+              <div class="coursework-chips">${renderTags(courses, "course-chip")}</div>
+            </div>` : ""}
         </div>
       </div>
-      ${courses.length ? `
-        <div class="coursework">
-          <span class="mono detail-eyebrow">Relevant Coursework</span>
-          <div class="coursework-chips">${renderTags(courses, "course-chip")}</div>
-        </div>` : ""}
     </article>`;
 }
 
@@ -880,6 +892,14 @@ function getAchievementIcon(title, description) {
   return "award";
 }
 
+function extractAchievementMetric(description) {
+  const match = description.match(/(\b\d+\+|\b(?:1st|2nd|3rd)\s+(?:Prize|Place)\b)/i);
+  if (!match) return null;
+  const raw = match[1];
+  const short = raw.replace(/\s+(Prize|Place)/i, "");
+  return { short, raw };
+}
+
 function renderAchievements(section) {
   const items = readListItems(section.content);
   return `<div class="achievements-grid">${items
@@ -888,11 +908,12 @@ function renderAchievements(section) {
       const cleanTitle = titleGroup ? titleGroup.value.trim().replace(/:\s*$/, "") : "";
       const description = titleGroup ? item.slice(titleGroup.end).trim() : item;
       const iconName = getAchievementIcon(cleanTitle, description);
+      const metric = extractAchievementMetric(description);
       return `
         <article class="achievement-card spotlight-card" data-reveal style="--reveal-delay: ${index * 60}ms">
           <div class="achievement-top">
+            ${metric ? `<span class="achievement-metric">${escapeHtml(metric.short)}</span>` : `<span class="achievement-index mono">${String(index + 1).padStart(2, "0")}</span>`}
             <span class="achievement-icon" aria-hidden="true">${icon(iconName, 16)}</span>
-            <span class="achievement-index mono">${String(index + 1).padStart(2, "0")}</span>
           </div>
           ${cleanTitle ? `<h3>${renderInline(cleanTitle)}</h3>` : ""}
           <p>${emphasizeMetrics(renderInline(description))}</p>
@@ -1012,7 +1033,7 @@ function setupThemeToggle() {
       "aria-label",
       isLight ? "Switch to dark theme" : "Switch to light theme",
     );
-    metaTheme?.setAttribute("content", isLight ? "#f5f4ee" : "#0c100e");
+    metaTheme?.setAttribute("content", isLight ? "#f8f7f4" : "#09090b");
   };
 
   syncState();
@@ -1400,7 +1421,7 @@ function renderPortfolio(resume) {
     );
 
   if (brandLink) {
-    brandLink.innerHTML = `${escapeHtml(getInitials(resume.name))}<span>.</span>`;
+    brandLink.innerHTML = `${escapeHtml(getInitials(resume.name))}<span>/</span>`;
   }
 
   nav.innerHTML = portfolioSections
@@ -1513,19 +1534,34 @@ function renderPortfolio(resume) {
   const featuredIsActive =
     featuredProject && /present|current/i.test(featuredProject.year);
 
+  const featuredSpecs = (() => {
+    if (!featuredProject) return [];
+    const text = featuredProject.bullets.join(" ");
+    const rows = [];
+    if (/41-byte/i.test(text)) rows.push(["Protocol", "41-byte binary frame"]);
+    if (/fifo.*order book/i.test(text)) rows.push(["Engine", "Deterministic FIFO book"]);
+    if (/command journal/i.test(text)) rows.push(["Recovery", "Durable command journal"]);
+    if (/p50,\s*p99,\s*p99\.9/i.test(text)) rows.push(["Metrics", "p50 / p99 / p99.9 latency"]);
+    return rows;
+  })();
+
+  const featuredSlug = featuredProject?.title
+    ? featuredProject.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+    : "featured-build";
+
   hero.innerHTML = `
     <div class="hero-grid">
       <div class="hero-copy">
         <div class="hero-eyebrow">
-          <p class="hero-tag"><span class="mono">01 /</span> Portfolio</p>
-          ${resume.location ? `<span class="location-pill mono"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(resume.location)}</span>` : ""}
+          <p class="hero-tag"><span class="mono">[01]</span> Portfolio</p>
+          ${resume.location ? `<span class="location-pill mono"><span class="status-dot status-dot--live" aria-hidden="true"></span>${escapeHtml(resume.location)}</span>` : ""}
         </div>
         <h1 class="hero-name">${escapeHtml(resume.name)}</h1>
-        ${resume.role ? `<p class="hero-role">${escapeHtml(resume.role)}${resume.company ? ` <span class="role-divider">·</span> <span class="role-company">${escapeHtml(resume.company)}</span>` : ""}</p>` : ""}
+        ${resume.role ? `<p class="hero-role mono"><span class="prompt-glyph" aria-hidden="true">›</span> ${escapeHtml(resume.role)}${resume.company ? ` <span class="role-divider">@</span> <span class="role-company">${escapeHtml(resume.company)}</span>` : ""}</p>` : ""}
         ${summarySection ? renderSummary(summarySection) : ""}
         <div class="hero-actions">
           ${resume.phone || visibleContacts.length ? `<a href="#contact" class="btn-primary">Let's connect ${icon("arrow-down", 15)}</a>` : ""}
-          <a href="#${projectsSection?.id ?? portfolioSections[0]?.id ?? "top"}" class="btn-ghost">${projectsSection ? "Explore my work" : "Explore"} ${icon("arrow-up-right", 15)}</a>
+          <a href="#${projectsSection?.id ?? portfolioSections[0]?.id ?? "top"}" class="btn-ghost">${projectsSection ? "Explore work" : "Explore"} ${icon("arrow-up-right", 15)}</a>
           <button type="button" class="btn-subtle" id="print-resume-btn" title="Print or save resume as PDF">${icon("printer", 15)} <span>Resume PDF</span></button>
         </div>
         ${heroSocials ? `<div class="hero-socials" aria-label="Quick links">${heroSocials}</div>` : ""}
@@ -1534,22 +1570,37 @@ function renderPortfolio(resume) {
 
       ${featuredProject?.title ? `
         <aside class="featured-project spotlight-card" aria-label="Featured project">
-          <div class="featured-project-top">
-            <span class="mono featured-badge">${featuredIsActive ? '<span class="status-dot" aria-hidden="true"></span>' : ""}FEATURED BUILD</span>
-            ${featuredProject.year ? `<span class="mono featured-year">${renderInline(featuredProject.year)}</span>` : `<span class="featured-project-mark" aria-hidden="true">${icon("arrow-up-right", 16)}</span>`}
+          <div class="spec-window-bar">
+            <div class="window-bar-left">
+              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="spec-window-title mono">${escapeHtml(featuredSlug)}</span>
+            </div>
+            <span class="mono featured-badge">${featuredIsActive ? '<span class="status-dot status-dot--live" aria-hidden="true"></span>ACTIVE' : escapeHtml(featuredProject.year || "BUILD")}</span>
           </div>
-          <div class="featured-project-orbit" aria-hidden="true"></div>
           <div class="featured-project-body">
+            <div class="featured-meta-row mono">
+              <span>FEATURED SYSTEM</span>
+              ${featuredProject.year ? `<span>${renderInline(featuredProject.year)}</span>` : ""}
+            </div>
             <h2>${renderInline(featuredProject.title)}</h2>
             ${featuredProject.description ? `<p>${emphasizeMetrics(renderInline(featuredProject.description))}</p>` : ""}
+            ${featuredSpecs.length ? `
+              <dl class="spec-table mono">
+                ${featuredSpecs.map(([k, v]) => `<div class="spec-row"><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join("")}
+              </dl>` : ""}
             ${featuredProject.technologies.length ? `<div class="project-stack">${renderTags(featuredProject.technologies)}</div>` : ""}
           </div>
           <div class="featured-project-actions">
-            <a class="featured-project-link" href="#${projectsSection.id}">Read case study ${icon("arrow-down", 14)}</a>
-            ${featuredProject.link ? `<a class="featured-repo-link" href="${escapeHtml(featuredProject.link.href)}" target="_blank" rel="noopener noreferrer">${icon("github", 14)} ${escapeHtml(featuredProject.link.label)} ${icon("arrow-up-right", 13)}</a>` : ""}
+            <a class="featured-project-link" href="#${projectsSection.id}">Inspect architecture ${icon("arrow-down", 14)}</a>
+            ${featuredProject.link ? `<a class="featured-repo-link mono" href="${escapeHtml(featuredProject.link.href)}" target="_blank" rel="noopener noreferrer">${icon("github", 14)} source ${icon("arrow-up-right", 13)}</a>` : ""}
           </div>
         </aside>` : ""}
     </div>
+    ${skillGroups.length ? `
+      <div class="focus-ribbon mono" aria-label="Core technical focus">
+        <span class="focus-ribbon-label">FOCUS</span>
+        <span class="focus-ribbon-items">${skillGroups.map((g) => `<span>${renderInline(g.category)}</span>`).join('<span class="focus-sep" aria-hidden="true">·</span>')}</span>
+      </div>` : ""}
   `;
 
   sectionsContainer.innerHTML = portfolioSections
@@ -1558,7 +1609,7 @@ function renderPortfolio(resume) {
         <section class="section ${index % 2 ? "section-alt" : ""}" id="${section.id}" aria-labelledby="heading-${section.id}">
           <div class="container">
             <div class="section-label">
-              <span class="mono">${String(index + 2).padStart(2, "0")} /</span>
+              <span class="mono section-idx">[${String(index + 2).padStart(2, "0")}]</span>
               <h2 id="heading-${section.id}">${renderInline(formatSectionTitle(section.title))}</h2>
             </div>
             <div class="section-content">${renderSectionContent(section)}</div>
@@ -1576,12 +1627,14 @@ function renderPortfolio(resume) {
     contactSection.innerHTML = `
       <div class="container contact-container">
         <div class="section-label">
-          <span class="mono">${String(portfolioSections.length + 2).padStart(2, "0")} /</span>
+          <span class="mono section-idx">[${String(portfolioSections.length + 2).padStart(2, "0")}]</span>
           <h2 id="heading-contact">Contact</h2>
         </div>
-        <p class="contact-heading" data-reveal>Let's talk<br /><em>engineering.</em></p>
-        <p class="contact-subcopy" data-reveal>Interested in backend systems, security, or building something reliable? Reach out directly.</p>
-        <div class="contact-grid" data-reveal>${contactCards}</div>
+        <div class="contact-panel spotlight-card" data-reveal>
+          <p class="contact-heading">Let's talk <em>engineering.</em></p>
+          <p class="contact-subcopy">Interested in backend systems, security, or building something reliable? Reach out directly.</p>
+          <div class="contact-grid">${contactCards}</div>
+        </div>
       </div>`;
     sectionsContainer.append(contactSection);
     nav.insertAdjacentHTML("beforeend", '<a href="#contact">Contact</a>');
@@ -1592,7 +1645,7 @@ function renderPortfolio(resume) {
       <div class="footer-meta">
         <span class="mono footer-name">${escapeHtml(resume.name)}</span>
         <span class="footer-dot" aria-hidden="true">·</span>
-        <span class="mono footer-source">// parsed live from resume.tex</span>
+        <span>${resume.role ? escapeHtml(resume.role) : "Portfolio"}</span>
         ${resume.location ? `<span class="footer-dot" aria-hidden="true">·</span><span class="mono">${escapeHtml(resume.location)}</span>` : ""}
       </div>
       <a href="#top" class="back-to-top mono">Back to top ${icon("arrow-up", 13)}</a>
