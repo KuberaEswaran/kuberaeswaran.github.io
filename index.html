@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c100e" />
+    <meta
+      name="description"
+      content="Selected work, experience, and projects."
+    />
+    <title>Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="resume.mjs"></script>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Back to top">KE<span>.</span></a>
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-controls="nav-links"
+        aria-expanded="false"
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="nav-links"></div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="hero-content" id="hero-content">
+        <p class="hero-tag">Portfolio</p>
+        <p class="loading-message" role="status">Loading portfolio…</p>
+      </div>
+      <div class="hero-deco" aria-hidden="true">
+        <div class="deco-grid"></div>
+        <div class="deco-orb"></div>
+      </div>
+    </header>
+
+    <main id="portfolio-sections" aria-live="polite"></main>
+
+    <footer class="footer" id="site-footer"></footer>
+  </body>
+</html>

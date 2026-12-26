@@ -1,0 +1,110 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[top=0.52in, bottom=0.52in, left=0.58in, right=0.58in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont[Ligatures=NoCommon]{TeX Gyre Termes}
+\definecolor{accent}{HTML}{1A365D}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.14}
+
+\setlist[itemize]{
+  leftmargin=1.3em,
+  itemsep=3.5pt,
+  topsep=3.5pt,
+  parsep=0pt,
+  partopsep=0pt,
+  before=\raggedright
+}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{9pt}%
+  {\large\bfseries\textcolor{accent}{#1}\par}%
+  \vspace{2pt}%
+  {\color{accent}\hrule height 0.6pt}%
+  \vspace{5pt}%
+}
+
+\newcommand{\cvheader}[4]{%
+  \textbf{#1} \hfill \textbf{#2}\par
+  \textit{#3} \hfill \textit{#4}\par
+}
+
+\begin{document}
+
+% ===== HEADER =====
+\begin{center}
+  {\LARGE\bfseries Kubera Eswaran S\par}
+  \vspace{4pt}
+  Bengaluru, India\hspace{5pt}|\hspace{5pt}+91-93853 14346\hspace{5pt}|\hspace{5pt}%
+  \href{mailto:kuberaneswaran@gmail.com}{kuberaneswaran@gmail.com}\hspace{5pt}|\hspace{5pt}%
+  \href{https://www.linkedin.com/in/kubera-eswaran-s}{LinkedIn}\hspace{5pt}|\hspace{5pt}%
+  \href{https://github.com/KuberaEswaran}{GitHub}\hspace{5pt}|\hspace{5pt}%
+  \href{https://leetcode.com/u/Kubera_Eswaran_S/}{LeetCode}
+\end{center}
+\vspace{-4pt}
+
+% ===== WORK EXPERIENCE =====
+\cvsection{WORK EXPERIENCE}
+
+\cvheader{Junior Software Engineer}{Jun 2026 -- Present}{DataCorp Traffic Private Limited}{Bengaluru, Karnataka}
+\begin{itemize}
+  \item Migrated public AWS S3 buckets to private access and replaced static access keys with IAM role-based authentication for uploads and downloads, refactoring scattered S3 calls into a single reusable class.
+  \item Configured TLS/mTLS certificate-based authentication between backend services and PostgreSQL, along with certificate verification for machine-to-machine server communication.
+  \item Developed and maintained backend REST APIs and PostgreSQL integrations supporting internal web applications for traffic analytics and data-processing workflows.
+  \item Built a standalone Python desktop utility with Rclone APIs, Streamlit, pywebview, and PyInstaller to automate remote file transfers, and contributed to vehicle trajectory visualisation workflows.
+\end{itemize}
+
+\vspace{7pt}
+
+\cvheader{Junior Software Engineer Intern}{Jan 2026 -- May 2026}{DataCorp Traffic Private Limited}{Bengaluru, Karnataka}
+\begin{itemize}
+  \item Built a modular Python application using Pandas and NumPy to validate, transform, and extrapolate Origin-Destination traffic survey datasets compliant with IRC:SP:19-2001 standards.
+  \item Automated configurable calculations and Excel report generation with audit logs, ensuring reproducible runs and eliminating roughly 20 hours of weekly manual spreadsheet work.
+  \item Structured the codebase with OOP separation of concerns, decoupling the core processing engine from the Streamlit interface for easier testing and maintenance.
+\end{itemize}
+
+% ===== PROJECTS =====
+\cvsection{PROJECTS}
+
+\textbf{Stock Exchange Matching Engine} \hspace{4pt}|\hspace{4pt} \textit{C++, TCP, Binary Protocol} \hspace{4pt}|\hspace{4pt} \href{https://github.com/KuberaEswaran/Stock-Exchange}{GitHub} \hfill \textbf{Oct 2026 -- Present}\par
+\begin{itemize}
+  \item Building a single-threaded, deterministic FIFO limit order book in C++ with a custom 41-byte big-endian binary wire protocol frame decoder and trader ownership checks.
+  \item Implementing durable command journaling for crash recovery, duplicate-order rejection across restarts, and strict quantity reconciliation for order modifies and cancels.
+  \item Developing an automated reference matcher to verify execution invariants and benchmark throughput and tail latency (p50, p99, p99.9) across durability trade-offs.
+\end{itemize}
+
+% ===== TECHNICAL SKILLS =====
+\cvsection{TECHNICAL SKILLS}
+{\raggedright
+\textbf{Languages:} Java, Python, C++, SQL, JavaScript\par\vspace{2.5pt}
+\textbf{Backend \& Databases:} Spring Boot, Django, Node.js, REST APIs, PostgreSQL\par\vspace{2.5pt}
+\textbf{Cloud, Security \& Tools:} AWS (S3, IAM), TLS/mTLS Certificate Auth, Docker, Git, Linux, Pandas, NumPy\par\vspace{2.5pt}
+\textbf{Core Concepts:} Low-Level Design (LLD), Design Patterns, Concurrency, OOP, Data Structures \& Algorithms\par
+}
+
+% ===== EDUCATION =====
+\cvsection{EDUCATION}
+
+\cvheader{Sona College of Technology}{Oct 2022 -- Apr 2026}{B.Tech in Information Technology \hspace{4pt}|\hspace{4pt} CGPA: 8.3/10}{Salem, Tamil Nadu}
+\vspace{2.5pt}
+{\raggedright
+\textbf{Relevant Coursework:} Data Structures \& Algorithms, Object-Oriented Programming, DBMS, Operating Systems, Computer Networks\par
+}
+
+% ===== ACHIEVEMENTS =====
+\cvsection{ACHIEVEMENTS}
+\begin{itemize}
+  \item \textbf{Competitive Programming:} Solved 500+ algorithmic problems across LeetCode, Codeforces, and AtCoder.
+  \item \textbf{Codingo Competition:} Awarded 1st Prize in two consecutive inter-college coding tournament editions.
+  \item \textbf{Google Developer Student Clubs (GDSC):} Led flagship technical events coordinating 50+ student participants.
+  \item \textbf{Speaker's Forum:} Earned 2nd Place for technical presentation at college-level competition.
+\end{itemize}
+
+\end{document}
