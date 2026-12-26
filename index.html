@@ -6,40 +6,107 @@
     <meta name="theme-color" content="#0c100e" />
     <meta
       name="description"
-      content="Selected work, experience, and projects."
+      content="Kubera Eswaran S — Junior Software Engineer building backend systems, security infrastructure, and low-latency C++ tools."
     />
-    <title>Portfolio</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kubera Eswaran S — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Backend systems, cloud security, PostgreSQL, and low-latency C++ engineering. Parsed live from resume.tex."
+    />
+    <meta property="og:url" content="https://kuberaeswaran.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kubera Eswaran S — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Backend systems, cloud security, and low-latency C++ engineering."
+    />
+    <title>Kubera Eswaran S — Software Engineer</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c100e'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2326332a' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%23f1f0e8'%3EKE%3Ctspan fill='%23c6f36b'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", "#f5f4ee");
+        }
+      } catch {}
+    </script>
     <script type="module" src="resume.mjs"></script>
   </head>
   <body>
+    <a class="skip-link" href="#portfolio-sections">Skip to content</a>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Back to top">KE<span>.</span></a>
-      <button
-        class="nav-toggle"
-        id="nav-toggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-controls="nav-links"
-        aria-expanded="false"
-      >
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
-      <div class="nav-links" id="nav-links"></div>
+      <a class="brand" href="#top" id="brand-link" aria-label="Back to top">
+        KE<span>.</span>
+      </a>
+      <div class="nav-actions">
+        <div class="nav-links" id="nav-links"></div>
+        <button
+          class="cmd-trigger mono"
+          id="cmd-trigger"
+          type="button"
+          aria-label="Open quick navigation palette"
+          aria-haspopup="dialog"
+          aria-controls="cmd-palette"
+          title="Quick jump (Ctrl+K / ⌘K)"
+        >
+          <span class="cmd-trigger-label">Search</span>
+          <kbd id="cmd-shortcut">Ctrl K</kbd>
+        </button>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to light theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-controls="nav-links"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </nav>
 
     <header class="hero" id="top">
       <div class="hero-content" id="hero-content">
-        <p class="hero-tag">Portfolio</p>
-        <p class="loading-message" role="status">Loading portfolio…</p>
+        <div class="hero-skeleton" role="status" aria-label="Loading portfolio">
+          <div class="skeleton-line skeleton-sm"></div>
+          <div class="skeleton-line skeleton-xl"></div>
+          <div class="skeleton-line skeleton-md"></div>
+          <div class="skeleton-line skeleton-actions"></div>
+        </div>
       </div>
       <div class="hero-deco" aria-hidden="true">
         <div class="deco-grid"></div>
@@ -47,8 +114,44 @@
       </div>
     </header>
 
-    <main id="portfolio-sections" aria-live="polite"></main>
+    <main id="portfolio-sections" tabindex="-1" aria-live="polite"></main>
 
     <footer class="footer" id="site-footer"></footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div
+      class="cmd-backdrop"
+      id="cmd-palette"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick navigation and actions"
+      hidden
+    >
+      <div class="cmd-dialog">
+        <div class="cmd-input-row">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            placeholder="Jump to section or run an action…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Filter sections and actions"
+          />
+          <kbd class="cmd-esc mono">Esc</kbd>
+        </div>
+        <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Available commands"></div>
+        <div class="cmd-footer mono" aria-hidden="true">
+          <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> select</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
